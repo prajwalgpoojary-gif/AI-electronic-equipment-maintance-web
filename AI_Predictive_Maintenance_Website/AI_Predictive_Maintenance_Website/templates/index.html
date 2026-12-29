@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08111f"><title>Sentinel | Predictive Maintenance</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script></head>
+<body><div class="shell">
+<aside class="sidebar"><div class="brand"><div class="mark">S</div><div><b>SENTINEL</b><small>ENGINEERING INTELLIGENCE</small></div></div>
+<div class="navlabel">WORKSPACE</div><a class="nav active" href="#overview">▦ &nbsp; Overview</a><a class="nav" href="#monitor">◉ &nbsp; Equipment monitor</a><a class="nav" href="#analysis">⌁ &nbsp; AI analysis</a>
+<div class="side-status">● &nbsp; LOCAL MODEL READY</div><div class="sidefoot">EDUCATIONAL PROTOTYPE<br><span>Build 1.0.0</span></div></aside>
+<main class="main"><header class="top"><div><div class="eyebrow">EQUIPMENT RELIABILITY / MONITORING</div><h1>Predictive Maintenance</h1></div><div class="online">● SYSTEM ONLINE</div></header>
+<section class="intro" id="overview"><div><div class="eyebrow">INTELLIGENT CONDITION MONITORING</div><h2>Equipment health overview</h2><p>Analyse simulated sensor readings using machine-learning models.</p></div><div class="modeltag">RANDOM FOREST <b>+</b> ISOLATION FOREST</div></section>
+<section class="metrics">
+<div class="metric"><label>TEMPERATURE · °C</label><strong id="tempMetric">48.0</strong><small>Thermal sensor input</small></div>
+<div class="metric"><label>VIBRATION · mm/s</label><strong id="vibMetric">2.0</strong><small>Condition input</small></div>
+<div class="metric"><label>SUPPLY VOLTAGE · V</label><strong id="voltMetric">12.0</strong><small>Electrical supply input</small></div>
+<div class="metric"><label>OPERATING HOURS</label><strong id="hoursMetric">2,500</strong><small>Cumulative runtime</small></div></section>
+<section class="grid" id="monitor"><article class="panel"><div class="panelhead"><div><div class="eyebrow">INPUT PARAMETERS</div><h3>Sensor controls</h3></div><span class="sim">● SIMULATED</span></div>
+<div class="control"><div><label>Temperature</label><b><span id="temperatureValue">48.0</span> °C</b></div><input id="temperature" type="range" min="15" max="110" step=".5" value="48"><small>15 °C <span>110 °C</span></small></div>
+<div class="control"><div><label>Vibration</label><b><span id="vibrationValue">2.0</span> mm/s</b></div><input id="vibration" type="range" min="0" max="10" step=".1" value="2"><small>0 mm/s <span>10 mm/s</span></small></div>
+<div class="control"><div><label>Supply voltage</label><b><span id="voltageValue">12.0</span> V</b></div><input id="voltage" type="range" min="8" max="16" step=".1" value="12"><small>8 V <span>16 V</span></small></div>
+<div class="control"><div><label>Operating hours</label><b><span id="hoursValue">2,500</span> h</b></div><input id="hours" type="range" min="0" max="12000" step="100" value="2500"><small>0 h <span>12,000 h</span></small></div>
+<button id="analyseBtn">Run AI assessment <span>→</span></button><div id="errorBox" class="error hidden"></div></article>
+<article class="panel" id="analysis"><div class="panelhead"><div><div class="eyebrow">MACHINE LEARNING OUTPUT</div><h3>Health assessment</h3></div><span class="chip">LIVE INFERENCE</span></div>
+<div id="banner" class="banner normal"><div class="check">✓</div><div><small>MODEL ASSESSMENT</small><h3 id="statusText">Ready for analysis</h3><p id="statusMessage">Adjust sensor values and run an assessment.</p></div></div>
+<div class="risk"><div><div class="eyebrow">MODEL RISK SCORE</div><strong><span id="riskScore">—</span><small>%</small></strong></div><div class="track"><i id="riskBar"></i></div></div>
+<div class="details"><div><small>ANOMALY CHECK</small><b id="anomalyText">Awaiting analysis</b></div><div><small>HELD-OUT TEST ACCURACY</small><b id="accuracyText">—</b></div></div>
+<p class="disclaimer">Educational indicator trained on synthetic data. Not a calibrated failure probability or a diagnosis.</p></article></section>
+<section class="grid lower"><article class="panel"><div class="panelhead"><div><div class="eyebrow">MODEL EXPLAINABILITY</div><h3>Feature importance</h3></div><span class="chip">RANDOM FOREST</span></div><div class="chart"><canvas id="importanceChart"></canvas></div></article>
+<article class="panel"><div class="panelhead"><div><div class="eyebrow">SESSION ACTIVITY</div><h3>Assessment history</h3></div><span class="chip" id="logCount">0 EVENTS</span></div><div id="history" class="history"><p class="empty">No assessments yet. Run your first AI assessment.</p></div></article></section>
+<footer>SENTINEL / EDUCATIONAL SOFTWARE PROTOTYPE <span>All sensor values are simulated</span></footer></main></div>
+<script src="{{ url_for('static', filename='script.js') }}"></script></body></html>
